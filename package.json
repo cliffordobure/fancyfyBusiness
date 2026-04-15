@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Supermarket POS API — desktop POS, web admin, offline sync",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",

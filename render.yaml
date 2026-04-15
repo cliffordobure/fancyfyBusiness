@@ -1,0 +1,20 @@
+# Render Blueprint — place this at your Git repository root (or merge into an existing render.yaml).
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Important:
+# - Build must run `npm run build` so `dist/index.js` exists (TypeScript → JavaScript).
+# - In the Render dashboard, set "Root Directory" to the folder that contains package.json
+#   (NOT the `src` folder). Wrong root causes: Cannot find module .../src/dist/index.js
+#
+# If the backend lives in a monorepo subfolder, set rootDir (uncomment and adjust):
+#   rootDir: supermarket-backend
+
+services:
+  - type: web
+    name: supermarket-pos-api
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
